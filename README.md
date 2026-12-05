@@ -1,3 +1,5 @@
+简体中文 | [English](./README_EN.md)
+
 # Rainy Weather System
 
 基于 Unreal Engine 5.8 的实时雨天系统，包含晴雨过渡、材质湿润、逐物体 UV 水坑绘制、屋顶遮雨、涟漪、Niagara 雨滴和水花。
