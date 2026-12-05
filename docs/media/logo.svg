@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <!-- Deep atmospheric squircle background -->
+    <linearGradient id="bgGrad" x1="20" y1="16" x2="236" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E2942"/>
+      <stop offset="52%" stop-color="#131B2E"/>
+      <stop offset="100%" stop-color="#0C111E"/>
+    </linearGradient>
+
+    <!-- Subtle top-left rim light -->
+    <linearGradient id="borderGrad" x1="24" y1="16" x2="232" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.28"/>
+    </linearGradient>
+
+    <!-- Ambient cyan-indigo glow behind drop -->
+    <radialGradient id="ambientGlow" cx="128" cy="126" r="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#6366F1" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0C111E" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Main faceted raindrop body gradient (left lit, right cool cyan) -->
+    <linearGradient id="dropLeft" x1="88" y1="48" x2="128" y2="168" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <linearGradient id="dropRight" x1="128" y1="44" x2="176" y2="164" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="42%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+
+    <!-- Inner specular highlight -->
+    <linearGradient id="dropHighlight" x1="112" y1="62" x2="150" y2="146" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="48%" stop-color="#BAE6FD" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Concentric water ripple gradients -->
+    <linearGradient id="rippleOuter" x1="56" y1="184" x2="200" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.12"/>
+      <stop offset="50%" stop-color="#7DD3FC" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.12"/>
+    </linearGradient>
+
+    <linearGradient id="rippleInner" x1="82" y1="184" x2="174" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#E0F2FE" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.25"/>
+    </linearGradient>
+
+    <!-- Soft drop shadow -->
+    <filter id="dropShadow" x="56" y="34" width="144" height="156" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0EA5E9" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <!-- Rounded app-icon card -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bgGrad)"/>
+  <rect x="9.5" y="9.5" width="237" height="237" rx="54.5" stroke="url(#borderGrad)" stroke-width="3"/>
+
+  <!-- Subtle diagonal rain streaks in background -->
+  <g stroke="#7DD3FC" stroke-linecap="round" stroke-opacity="0.16" stroke-width="2.5">
+    <line x1="68" y1="48" x2="60" y2="74"/>
+    <line x1="196" y1="54" x2="188" y2="82"/>
+    <line x1="52" y1="106" x2="46" y2="124"/>
+    <line x1="208" y1="108" x2="202" y2="128"/>
+  </g>
+
+  <!-- Ambient radial glow -->
+  <circle cx="128" cy="126" r="88" fill="url(#ambientGlow)"/>
+
+  <!-- Concentric ripples at water surface -->
+  <ellipse cx="128" cy="186" rx="72" ry="18" stroke="url(#rippleOuter)" stroke-width="3.2" stroke-opacity="0.62"/>
+  <ellipse cx="128" cy="186" rx="46" ry="11.5" stroke="url(#rippleInner)" stroke-width="3.6"/>
+  <ellipse cx="128" cy="186" rx="20" ry="5" fill="#7DD3FC" fill-opacity="0.32"/>
+
+  <!-- Crystal faceted raindrop -->
+  <g filter="url(#dropShadow)">
+    <!-- Left facet -->
+    <path d="M128 46 C128 46 82 104 82 132 C82 157.4 102.6 176 128 176 L128 46 Z" fill="url(#dropLeft)"/>
+    <!-- Right facet -->
+    <path d="M128 46 C128 46 174 104 174 132 C174 157.4 153.4 176 128 176 L128 46 Z" fill="url(#dropRight)"/>
+    <!-- Center crystalline ridge & specular facet -->
+    <path d="M128 52 C136 74 162 108 162 130 C162 148 148 162 128 166 C137 148 140 120 128 52 Z" fill="url(#dropHighlight)"/>
+    <!-- Crisp bright sparkle dot -->
+    <circle cx="144" cy="116" r="4.5" fill="#FFFFFF" fill-opacity="0.88"/>
+    <circle cx="151" cy="129" r="2.2" fill="#E0F2FE" fill-opacity="0.78"/>
+  </g>
+</svg>
