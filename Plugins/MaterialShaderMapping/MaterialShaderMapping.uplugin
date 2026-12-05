@@ -1,0 +1,21 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "Material Project Shader Mapping",
+  "Description": "Maps /Project to this project Shaders directory for external USH includes.",
+  "Category": "Rendering",
+  "CanContainContent": false,
+  "Installed": false,
+  "SupportedTargetPlatforms": [
+    "Win64"
+  ],
+  "Modules": [
+    {
+      "Name": "MaterialShaderMapping",
+      "Type": "Runtime",
+      "LoadingPhase": "PostConfigInit"
+    }
+  ],
+  "EngineVersion": "5.8.0"
+}

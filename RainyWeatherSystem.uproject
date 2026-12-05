@@ -1,0 +1,46 @@
+﻿{
+  "FileVersion": 3,
+  "EngineAssociation": "5.8",
+  "Category": "",
+  "Description": "Rainy Weather System (RWS) - Modular Real-Time Rain, Wetness, Puddle Masking, Shelter Depth Capture & Ripple System for Unreal Engine 5.8",
+  "Plugins": [
+    {
+      "Name": "ModelingToolsEditorMode",
+      "Enabled": true,
+      "TargetAllowList": [
+        "Editor"
+      ]
+    },
+    {
+      "Name": "EditorScriptingUtilities",
+      "Enabled": true
+    },
+    {
+      "Name": "MaterialShaderMapping",
+      "Enabled": true,
+      "SupportedTargetPlatforms": [
+        "Win64"
+      ]
+    },
+    {
+      "Name": "RainDepthCaptureTools",
+      "Enabled": true
+    },
+    {
+      "Name": "PuddleMaskTools",
+      "Enabled": true
+    },
+    {
+      "Name": "RippleBatch",
+      "Enabled": true
+    },
+    {
+      "Name": "SurfaceMaterialTools",
+      "Enabled": true
+    },
+    {
+      "Name": "NormalHeightTools",
+      "Enabled": true
+    }
+  ]
+}

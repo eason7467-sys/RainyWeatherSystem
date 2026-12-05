@@ -1,0 +1,12 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "Scene Ripple Batch Runtime",
+  "Description": "Batched ripple atlas rendering and persistent splash submission for the scene ripple manager.",
+  "Category": "Project",
+  "CanContainContent": false,
+  "EnabledByDefault": true,
+  "Modules": [{"Name":"RippleBatch","Type":"Runtime","LoadingPhase":"PostConfigInit"}],
+  "Plugins": [{"Name":"Niagara","Enabled":true}]
+}

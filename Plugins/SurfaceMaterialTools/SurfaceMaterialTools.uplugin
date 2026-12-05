@@ -1,0 +1,20 @@
+{
+  "FileVersion": 3,
+  "Version": 104,
+  "VersionName": "1.0.4",
+  "FriendlyName": "RWS 材质批量接入",
+  "Description": "Texture-only material instance conversion, preflight and restore. Adapted from HospitalMaterialTools 1.2.1.",
+  "Category": "RWS Tools",
+  "CreatedBy": "Codex",
+  "CanContainContent": false,
+  "Modules": [
+    {
+      "Name": "SurfaceMaterialTools",
+      "Type": "Editor",
+      "LoadingPhase": "PostEngineInit",
+      "PlatformAllowList": [
+        "Win64"
+      ]
+    }
+  ]
+}

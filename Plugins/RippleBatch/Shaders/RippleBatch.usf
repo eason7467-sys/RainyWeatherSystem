@@ -1,0 +1,183 @@
+#include "/Engine/Public/Platform.ush"
+
+float3 EvaluateRippleGradient(
+    float3 PositionWS,
+    float3 ImpactPositionWS,
+    float TimeSeconds,
+    float StartTimeSeconds,
+    float Active,
+    float AmplitudeCm,
+    float SpeedCmPerSec,
+    float WavelengthCm,
+    float BandWidthCm,
+    float LifetimeSeconds,
+    float MaxRadiusCm,
+    float RangeFadeCm,
+    float CoreRadiusCm,
+    out float RippleHeightCm,
+    out float EventWeight)
+{
+    RippleHeightCm = 0.0;
+    EventWeight = 0.0;
+
+    const float3 FlatNormalWS = float3(0.0, 0.0, 1.0);
+
+    // 1. Validate inputs before division, square roots, or normalization.
+    if (!all(isfinite(PositionWS)) ||
+        !all(isfinite(ImpactPositionWS)) ||
+        !isfinite(TimeSeconds) || !isfinite(StartTimeSeconds) ||
+        !isfinite(Active) || !isfinite(AmplitudeCm) ||
+        !isfinite(SpeedCmPerSec) || !isfinite(WavelengthCm) ||
+        !isfinite(BandWidthCm) || !isfinite(LifetimeSeconds) ||
+        !isfinite(MaxRadiusCm) || !isfinite(RangeFadeCm) ||
+        !isfinite(CoreRadiusCm))
+    {
+        return FlatNormalWS;
+    }
+
+    if (Active <= 0.0 || SpeedCmPerSec < 0.0 ||
+        WavelengthCm <= 0.0 || BandWidthCm <= 0.0 ||
+        LifetimeSeconds <= 0.0 || MaxRadiusCm <= 0.0 ||
+        CoreRadiusCm <= 0.0)
+    {
+        return FlatNormalWS;
+    }
+
+    // 2. One event, measured by the same game clock as the Blueprint trigger.
+    float Age = TimeSeconds - StartTimeSeconds;
+    if (!isfinite(Age) || Age < 0.0 || Age >= LifetimeSeconds)
+    {
+        return FlatNormalWS;
+    }
+
+    // 3. Softened world-XY radius, in centimeters.
+    float2 D = PositionWS.xy - ImpactPositionWS.xy;
+    float RadiusSquared = dot(D, D) + CoreRadiusCm * CoreRadiusCm;
+    if (!all(isfinite(D)) || !isfinite(RadiusSquared) ||
+        RadiusSquared <= 0.0)
+    {
+        return FlatNormalWS;
+    }
+
+    float R = sqrt(RadiusSquared);
+    if (R >= MaxRadiusCm)
+    {
+        return FlatNormalWS;
+    }
+
+    // 4. Time envelope: zero height and zero time derivative at both ends.
+    float U = Age / LifetimeSeconds;
+    float OneMinusU = 1.0 - U;
+    float TimeEnvelope = 16.0 * U * U * OneMinusU * OneMinusU;
+
+    // 5. Range envelope and its complete radial derivative.
+    float Fade = min(max(RangeFadeCm, 0.0001), MaxRadiusCm);
+    float FadeStart = MaxRadiusCm - Fade;
+    float RangeEnvelope = 1.0 - smoothstep(FadeStart, MaxRadiusCm, R);
+    float RangeDerivative = 0.0;
+
+    if (R > FadeStart)
+    {
+        float Q = saturate((R - FadeStart) / Fade);
+        RangeDerivative = -6.0 * Q * (1.0 - Q) / Fade;
+    }
+
+    // 6. Traveling wave packet: s and BandWidth use centimeters.
+    const float TwoPi = 6.283185307179586;
+    float S = R - SpeedCmPerSec * Age;
+    float K = TwoPi / WavelengthCm;
+    float WidthSquared = BandWidthCm * BandWidthCm;
+    if (!isfinite(S) || !isfinite(K) || !isfinite(WidthSquared) ||
+        WidthSquared <= 0.0)
+    {
+        return FlatNormalWS;
+    }
+
+    float Phase = K * S;
+    float GaussianExponent = -0.5 * (S / BandWidthCm) * (S / BandWidthCm);
+    if (!isfinite(Phase) || !isfinite(GaussianExponent))
+    {
+        return FlatNormalWS;
+    }
+
+    float Gaussian = exp(GaussianExponent);
+    float Weight = TimeEnvelope * RangeEnvelope * Gaussian;
+    if (!isfinite(Weight))
+    {
+        return FlatNormalWS;
+    }
+
+    // EventWeight excludes amplitude: zero amplitude can still have a packet.
+    if (AmplitudeCm == 0.0)
+    {
+        EventWeight = Weight;
+        return FlatNormalWS;
+    }
+
+    float SinPhase = sin(Phase);
+    float CosPhase = cos(Phase);
+    float Height = AmplitudeCm * Weight * SinPhase;
+
+    // 7. Product rule: range envelope + Gaussian + sine, all differentiated.
+    float RadialDerivative = AmplitudeCm * TimeEnvelope * Gaussian *
+        (RangeEnvelope * (K * CosPhase - (S / WidthSquared) * SinPhase)
+         + RangeDerivative * SinPhase);
+
+    float2 Slope = RadialDerivative * (D / R);
+    if (!isfinite(Height) || !isfinite(RadialDerivative) ||
+        !all(isfinite(Slope)))
+    {
+        return FlatNormalWS;
+    }
+
+    // 8. Normalize safely even for large, but finite, slopes.
+    float3 RawNormal = float3(-Slope.x, -Slope.y, 1.0);
+    float NormalScale = max(max(abs(Slope.x), abs(Slope.y)), 1.0);
+    float3 RippleNormalWS = normalize(RawNormal / NormalScale);
+    if (!all(isfinite(RippleNormalWS)))
+    {
+        return FlatNormalWS;
+    }
+
+    RippleHeightCm = Height;
+    EventWeight = Weight;
+    return RippleNormalWS;
+}
+StructuredBuffer<float4> RippleData;
+float4 RegionCenter;
+float4 RegionSize;
+float4 Wave;
+float4 Envelope;
+float DrawNow;
+struct FVertexOutput { float4 Position : SV_POSITION; nointerpolation uint EventIndex : TEXCOORD0; };
+FVertexOutput MainVS(uint VertexID:SV_VertexID,uint InstanceID:SV_InstanceID)
+{
+    const float2 Corners[6]={float2(0,0),float2(1,0),float2(1,1),float2(0,0),float2(1,1),float2(0,1)};
+    float4 Bounds=RippleData[InstanceID*3+2];
+    float2 UV=lerp(Bounds.xy,Bounds.zw,Corners[VertexID]);
+    FVertexOutput O;O.Position=float4(UV.x*2-1,1-UV.y*2,0,1);O.EventIndex=InstanceID;return O;
+}
+float4 MainPS(FVertexOutput In):SV_Target0
+{
+    float4 Event=RippleData[In.EventIndex*3];
+    float4 Life=RippleData[In.EventIndex*3+1];
+    float2 XY=RegionCenter.xy+(In.Position.xy/RegionSize.zw-0.5)*RegionSize.xy;
+    if (Life.w > 0.5)
+    {
+        float Age=DrawNow-Event.w;
+        float T=Age/max(Life.x,0.001);
+        float2 Q=(XY-Event.xy)/max(Life.z,0.01);
+        float S=dot(Q,Q);
+        float W=saturate(1.0-S);
+        float Fade=smoothstep(0.0,0.08,T)*(1.0-smoothstep(0.08,1.0,T));
+        // Gradient of (6*S-1)*(1-S)^3: depressed center and raised rim, no expanding ring.
+        // Normalize peak slope so the existing strength retains its scale.
+        float2 Slope=5.295638*Q*W*W*(1.0-(8.0/3.0)*S)*Life.y*Fade;
+        Slope *= (Age>=0 && T<1.0) ? 1.0 : 0.0;
+        return float4(0,0,Slope);
+    }
+    float Height,Weight;
+    float3 N=EvaluateRippleGradient(float3(XY,RegionCenter.z),Event.xyz,DrawNow,Event.w,1.0,Life.y,
+        Wave.x,Wave.y,Wave.z,Life.x,Wave.w,Envelope.x,Envelope.y,Height,Weight);
+    return float4(-N.xy/max(N.z,0.0001),0,0);
+}

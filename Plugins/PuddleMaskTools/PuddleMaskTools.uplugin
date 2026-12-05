@@ -1,0 +1,13 @@
+{
+  "FileVersion": 3,
+  "Version": 113,
+  "VersionName": "1.1.3",
+  "FriendlyName": "RWS 水坑遮罩绘制",
+  "Description": "Independent object UV puddle masks, synchronized 3D and UV authoring, legacy world-mask compatibility.",
+  "Category": "RWS Tools",
+  "CanContainContent": false,
+  "Modules": [
+    { "Name": "PuddleMaskTools", "Type": "Runtime", "LoadingPhase": "Default" },
+    { "Name": "PuddleMaskToolsEditor", "Type": "Editor", "LoadingPhase": "PostEngineInit" }
+  ]
+}
