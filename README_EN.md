@@ -26,30 +26,46 @@ Dynamic Clear-to-Rain Transitions · Roof &amp; Glass Occlusion · Per-Object UV
 
 ## Visual Showcase
 
-### Dynamic Clear-to-Rain Transitions × Real-Time Sky, Lighting & Volumetric Clouds
+### 1. Included Showcase Level `L_WeatherShowcase` (Ready to Run)
 
-A unified weather timeline smoothly transitions between sunny baseline lighting, building overcast clouds, heavy rainfall with accumulating puddles, and post-rain drying—synchronized across Directional Light, Sky Light, Volumetric Cloud coverage, Exponential Height Fog, and surface wetness.
+Everything shown below is included directly inside the standalone [Releases](https://github.com/eason7467-sys/RainyWeatherSystem/releases) project ZIP (`L_WeatherShowcase`): 14 PBR / Emissive / Single-Layer Water / Translucent Glass material stands, a per-object UV puddle painting lab (`LAB01`), and a geometry rain-shelter comparison lab (`LAB02`).
 
-![Heavy Rain Panorama](./docs/media/02_storm_overview.jpg)
+![L_WeatherShowcase Heavy Rain Gallery](./docs/media/showcase_02_rainy.jpg)
 
 <details>
-<summary>Click to view the matching Sunny Baseline panorama for comparison</summary>
+<summary>Click to view the matching Sunny Baseline gallery for comparison</summary>
 <br />
 
-![Sunny Baseline Panorama](./docs/media/01_sunny_overview.jpg)
+![L_WeatherShowcase Sunny Baseline Gallery](./docs/media/showcase_01_sunny.jpg)
 
 </details>
 
-### Physical Rain Occlusion × Per-Object UV Puddles & Real-Time GPU Ripples
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./docs/media/showcase_03_water_glass.jpg" alt="Water Ripples and Glass Raindrops" />
+      <br />
+      <sub><b>Water Ripples &amp; Glass Streaks</b> · Single-Layer Water, Translucent Pool, Shelter Tile &amp; Clear/Frosted Glass</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./docs/media/showcase_04_shelter_lab.jpg" alt="LAB02 Geometry Shelter Comparison" />
+      <br />
+      <sub><b>Geometry Shelter Lab (LAB02)</b> · Side-by-side comparison of dry sheltered vs. rain-drenched surfaces &amp; ground boundaries</sub>
+    </td>
+  </tr>
+</table>
 
-Top-down tiled depth capture automatically computes rain shelter under eaves, corridors, umbrellas, and translucent glass canopies. Paired with normal-to-height maps for natural crevice pooling, custom HLSL batched ripple rendering, and Niagara impact splashes.
+### 2. Third-Party Complex Scene Integration Test
+
+> [!NOTE]
+> The screenshots below showcase the same plugins integrated into a third-party stylized/realistic Japanese town environment to verify occlusion under complex eaves, umbrellas, canopies, and stone plazas. Due to asset licensing and archive size, the third-party town assets are **not** included in the Release ZIP.
 
 <table>
   <tr>
     <td align="center" width="50%">
       <img src="./docs/media/03_eaves_dry_wet.jpg" alt="Eave Rain Occlusion and Wet-Dry Transition" />
       <br />
-      <sub><b>Eave Occlusion</b> · Crisp sheltered dry ground blending into wet reflective flagstones</sub>
+      <sub><b>Eave Occlusion</b> · Sheltered dry ground smoothly blending into wet reflective flagstones</sub>
     </td>
     <td align="center" width="50%">
       <img src="./docs/media/05_umbrella_shelter.jpg" alt="Umbrella Shelter and Ground Ripples" />
@@ -60,10 +76,22 @@ Top-down tiled depth capture automatically computes rain shelter under eaves, co
 </table>
 
 <details>
-<summary>Click to view more close-up renders (Canopy Puddle Painting &amp; Roof Tile Splashes)</summary>
+<summary>Click to expand more third-party scene renders (Clear-to-Rain Panorama · Canopy Puddles · Roof Tile Splashes)</summary>
 <br />
 
 <table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./docs/media/02_storm_overview.jpg" alt="Heavy Rain Panorama" />
+      <br />
+      <sub><b>Heavy Rain Panorama</b> · Overcast volumetric sky lighting, rain streaks &amp; wet reflections</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./docs/media/01_sunny_overview.jpg" alt="Sunny Baseline Panorama" />
+      <br />
+      <sub><b>Sunny Baseline</b> · Matching camera view driven by the unified weather timeline</sub>
+    </td>
+  </tr>
   <tr>
     <td align="center" width="50%">
       <img src="./docs/media/04_canopy_puddles.jpg" alt="Per-Object UV Puddle Painting on Fabric Canopy" />
@@ -84,7 +112,7 @@ Top-down tiled depth capture automatically computes rain shelter under eaves, co
 
 ## Download & Quick Start
 
-1. Download the standalone project archive `RainyWeatherSystem_UE5.8.zip` from [Releases](https://github.com/eason7467-sys/RainyWeatherSystem/releases) (includes plugins, materials, Blueprints, and the showcase level).
+1. Download the standalone project archive `RainyWeatherSystem_UE5.8.zip` from [Releases](https://github.com/eason7467-sys/RainyWeatherSystem/releases) (includes plugins, materials, Blueprints, and the built-in `L_WeatherShowcase` level).
 2. Extract it and open `RainyWeatherSystem.uproject` with **Unreal Engine 5.8**.
 3. Open `L_WeatherShowcase` and press **Play (PIE)** to experience live clear-to-rain transitions, wind-driven rain streaks, splashes, and water ripples.
 

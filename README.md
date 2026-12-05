@@ -26,33 +26,49 @@
 
 ## 实机一览
 
-### 动态晴雨过渡 × 实时大气光照与体积云
+### 1. 内置示例关卡 `L_WeatherShowcase`（下载即玩）
 
-内置完整的天气时间轴驱动：支持一键在晴天基准、阴云起雨、强降雨积水与雨后放晴之间平滑过渡，同步联动太阳光、天光、体积云覆盖率、指数高度雾以及地表湿润度与积水消长。
+下载 [Releases](https://github.com/eason7467-sys/RainyWeatherSystem/releases) 中的完整工程包并打开 `L_WeatherShowcase`，即可直接体验如下全部实机内容——包含 14 组 PBR / 自发光 / 单层水体 / 半透明玻璃对照展台、逐物体 UV 水坑绘制实验区（LAB01）以及几何遮雨对照实验区（LAB02）。
 
-![暴雨全景实机效果](./docs/media/02_storm_overview.jpg)
+![L_WeatherShowcase 主展廊暴雨实机](./docs/media/showcase_02_rainy.jpg)
 
 <details>
 <summary>点击查看同机位「晴天基准」全景对比</summary>
 <br />
 
-![晴天全景对比](./docs/media/01_sunny_overview.jpg)
+![L_WeatherShowcase 主展廊晴天基准](./docs/media/showcase_01_sunny.jpg)
 
 </details>
-
-### 物理遮雨干湿边界 × 逐物体 UV 水坑与实时涟漪
-
-通过俯视正交深度瓦片捕获，自动识别屋檐、走廊、油纸伞及半透明玻璃雨棚的遮雨范围，结合法线转高度图实现自然的砖缝积水与干湿边缘柔化；配合自定义 HLSL 批量着色器与 Niagara 粒子，实时生成扩散水波与落点水花。
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="./docs/media/03_eaves_dry_wet.jpg" alt="屋檐实时遮雨与干湿过渡" />
+      <img src="./docs/media/showcase_03_water_glass.jpg" alt="单层水体、半透明水面涟漪与竖向玻璃流滴" />
+      <br />
+      <sub><b>水面涟漪与玻璃流滴</b> · 单层水体、半透明水面波纹、遮雨石板与透明/磨砂玻璃雨滴</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./docs/media/showcase_04_shelter_lab.jpg" alt="LAB02 几何遮雨对照实验区" />
+      <br />
+      <sub><b>几何遮雨对照（LAB02）</b> · 顶板遮挡下的干燥球体与暴露淋湿球体及地面干湿边界对比</sub>
+    </td>
+  </tr>
+</table>
+
+### 2. 第三方复杂场景接入实测
+
+> [!NOTE]
+> 以下画面为将本系统插件接入第三方写实日式古镇资产的实际运行测试效果，用于验证复杂屋檐、油纸伞、布棚与石板地面的迁移表现。因体积与第三方资产授权限制，该古镇场景不包含在 Release 工程包中。
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./docs/media/03_eaves_dry_wet.jpg" alt="第三方场景屋檐实时遮雨与干湿过渡" />
       <br />
       <sub><b>屋檐遮雨</b> · 檐下干燥地面与檐外积水反光自然衔接</sub>
     </td>
     <td align="center" width="50%">
-      <img src="./docs/media/05_umbrella_shelter.jpg" alt="油纸伞遮雨与广场积水涟漪" />
+      <img src="./docs/media/05_umbrella_shelter.jpg" alt="第三方场景油纸伞遮雨与广场积水涟漪" />
       <br />
       <sub><b>动态遮雨与涟漪</b> · 伞下避雨空间、湿润木质与石板水坑</sub>
     </td>
@@ -60,10 +76,22 @@
 </table>
 
 <details>
-<summary>点击查看更多实机特写（布棚手绘水坑涟漪 &amp; 高空青瓦落点水花）</summary>
+<summary>点击展开更多第三方场景实测图（晴雨全景对比 · 布棚 UV 手绘水坑 · 高空青瓦水花）</summary>
 <br />
 
 <table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./docs/media/02_storm_overview.jpg" alt="第三方场景暴雨全景" />
+      <br />
+      <sub><b>暴雨全景</b> · 阴云大气光照、雨丝与广域地面积水反光</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./docs/media/01_sunny_overview.jpg" alt="第三方场景晴天全景对比" />
+      <br />
+      <sub><b>晴天基准对比</b> · 同机位体积云与晴日光照平滑过渡</sub>
+    </td>
+  </tr>
   <tr>
     <td align="center" width="50%">
       <img src="./docs/media/04_canopy_puddles.jpg" alt="布棚顶部逐物体UV手绘水坑与水波涟漪" />
@@ -84,7 +112,7 @@
 
 ## 下载与运行
 
-1. 前往 [Releases](https://github.com/eason7467-sys/RainyWeatherSystem/releases) 下载完整独立工程包 `RainyWeatherSystem_UE5.8.zip`（包含插件、材质、蓝图与示例关卡）。
+1. 前往 [Releases](https://github.com/eason7467-sys/RainyWeatherSystem/releases) 下载完整独立工程包 `RainyWeatherSystem_UE5.8.zip`（包含插件、材质、蓝图与内置示例关卡 `L_WeatherShowcase`）。
 2. 解压后使用 **Unreal Engine 5.8** 打开 `RainyWeatherSystem.uproject`。
 3. 打开示例关卡 `L_WeatherShowcase`，点击 **Play（运行）** 即可实时体验完整晴雨过渡、风场雨丝、水花与水波涟漪。
 
